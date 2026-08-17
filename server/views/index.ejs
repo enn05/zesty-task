@@ -1,0 +1,12 @@
+<% if (names.length === 0) { %>
+  <div class="status">
+    <h2>No customer names to show</h2>
+    <p>The feed returned records, but none had a usable customer_name.</p>
+  </div>
+<% } else { %>
+  <ul>
+    <% names.forEach(name => { %>
+      <li><%= name %></li>
+    <% }) %>
+  </ul>
+<% } %>

@@ -1,0 +1,115 @@
+  :root {
+    --page: #eceef0;
+    --surface: #fff;
+    --ink: #16202b;
+    --muted: #5c6b7a;
+    --line: #d5dade;
+    --accent: #1f6f5c;
+    --display: "Archivo", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box
+  }
+
+  body {
+    margin: 0;
+    padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 5vw, 3rem);
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--display);
+    line-height: 1.6
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin-inline: auto
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: .75rem;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin: 0 0 .75rem
+  }
+
+  .page-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 .5rem;
+  }
+
+  .page-section {
+    margin-bottom: 2.5rem;
+    margin-inline: auto;
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    letter-spacing: -.02em;
+    margin: 0 0 .5rem
+  }
+
+  .note {
+    font-family: var(--mono);
+    font-size: .8rem;
+    color: var(--muted);
+    margin: 0 0 2rem
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .6rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr))
+  }
+
+  li {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: .85rem 1rem .85rem 1.1rem;
+    font-weight: 600;
+    font-size: .9rem;
+    overflow-wrap: anywhere
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    border-radius: 8px 0 0 8px;
+    background: var(--accent)
+  }
+
+  .status {
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    padding: 2.5rem 1.5rem;
+    text-align: center
+  }
+
+  .status h2 {
+    font-size: 1.05rem;
+    margin: 0 0 .4rem
+  }
+
+  .status p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9rem;
+    font-family: var(--mono)
+  }
