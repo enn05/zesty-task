@@ -68,7 +68,7 @@ const el = (tag, className, text) => {
 
 function filter(reviews) {
   return reviews.filter(
-    (review) => review.review_website?.toLowerCase() !== "capterra",
+    (review) => review.review_website?.trim().toLowerCase() !== "capterra",
   );
 }
 
@@ -172,9 +172,7 @@ async function renderReviews() {
   try {
     container.setAttribute("aria-busy", "true");
 
-    const reviews = setReview(await getData());
-    console.log("reviews", reviews);
-    const filteredReviews = filter(reviews);
+    const filteredReviews = setReview(filter(await getData()));
 
     console.log("filteredReviews", filteredReviews);
     if (filteredReviews.length === 0) {
