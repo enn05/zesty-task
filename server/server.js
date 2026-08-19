@@ -8,20 +8,31 @@ app.use(express.static("public"));
 app.set("view engine", "ejs");
 app.use(expressLayouts);
 
-app.get("/", async (req, res) => {
+// app.get("/", async (req, res) => {
+//   try {
+//     const brands = await fetchBrands();
+//     const extractedNames = extractCustomerNames(brands);
+//     console.log(extractedNames);
+//     res.render("index", {
+//       names: extractedNames,
+//     });
+//   } catch (error) {
+//     console.log(error);
+//     res.status(400).render("status", {
+//       error: "Bad Request",
+//       message: "The request had bad syntax or could not be read.",
+//     });
+//   }
+// });
+
+app.get("/", (req, res) => res.render("index"));
+
+app.get("/api/names", async (req, res) => {
   try {
     const brands = await fetchBrands();
-    const extractedNames = extractCustomerNames(brands);
-    console.log(extractedNames);
-    res.render("index", {
-      names: extractedNames,
-    });
+    res.json({ names: extractCustomerNames(brands) });
   } catch (error) {
-    console.log(error);
-    res.status(400).render("status", {
-      error: "Bad Request",
-      message: "The request had bad syntax or could not be read.",
-    });
+    res.status(502).json({ error: "Could not load brands." });
   }
 });
 

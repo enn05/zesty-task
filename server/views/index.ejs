@@ -1,12 +1,23 @@
-<% if (names.length === 0) { %>
-  <div class="status">
-    <h2>No customer names to show</h2>
-    <p>The feed returned records, but none had a usable customer_name.</p>
-  </div>
-<% } else { %>
-  <ul>
-    <% names.forEach(name => { %>
-      <li><%= name %></li>
-    <% }) %>
-  </ul>
-<% } %>
+<div id="loading" class="status" role="status" aria-live="polite">
+  <h2>Loading customer names…</h2>
+  <p>Fetching the feed.</p>
+</div>
+
+<ul id="names" hidden></ul>
+
+<div id="error" class="status" hidden>
+  <h2>Couldn't load names</h2>
+  <p>The feed didn't respond. Try refreshing.</p>
+</div>
+
+<script>
+  fetch("/api/names")
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(({ names }) => {
+      const list = document.getElementById("names");
+      list.innerHTML = names.map((n) => `<li>${n}</li>`).join("");
+      list.hidden = false;
+    })
+    .catch(() => { document.getElementById("error").hidden = false; })
+    .finally(() => { document.getElementById("loading").remove(); });
+</script>
