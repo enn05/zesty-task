@@ -33,18 +33,21 @@ function extractCustomerNames(records) {
   }
 
   const seen = new Set();
+  const names = [];
 
-  return records.flatMap((record) => {
+  for (const record of records) {
     const value = record?.customer_name;
-    if (!isValidName(value)) return [];
+    if (!isValidName(value)) continue;
 
     const name = value.trim();
     const key = name.toLowerCase();
-    if (seen.has(key)) return [];
+    if (seen.has(key)) continue;
 
     seen.add(key);
-    return [name];
-  });
+    names.push(name);
+  }
+
+  return names;
 }
 
 module.exports = {
