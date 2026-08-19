@@ -1,7 +1,17 @@
-<div id="loading" class="status" role="status" aria-live="polite">
-  <h2>Loading customer names…</h2>
-  <p>Fetching the feed.</p>
-</div>
+<ul id="skeleton" aria-hidden="true">
+  <li><span class="bone"></span></li>
+  <li><span class="bone"></span></li>
+  <li><span class="bone"></span></li>
+  <li><span class="bone"></span></li>
+  <li><span class="bone"></span></li>
+  <li><span class="bone"></span></li>
+  <li><span class="bone"></span></li>
+  <li><span class="bone"></span></li>
+  <li><span class="bone"></span></li>
+  <li><span class="bone"></span></li>
+  <li><span class="bone"></span></li>
+  <li><span class="bone"></span></li>
+</ul>
 
 <ul id="names" hidden></ul>
 
@@ -19,5 +29,7 @@
       list.hidden = false;
     })
     .catch(() => { document.getElementById("error").hidden = false; })
-    .finally(() => { document.getElementById("loading").remove(); });
+    .finally(() => {
+      document.getElementById("skeleton").remove();
+    });
 </script>
