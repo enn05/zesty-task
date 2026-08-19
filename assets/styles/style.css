@@ -138,7 +138,7 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
-  align-items: start;
+  /* align-items: start; */
 }
 
 /* ---- Card ---- */
